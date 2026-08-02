@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANA FOUNDATION - Conservating Our Earth for Tomorrow</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ====================
+           DESIGN SYSTEM & VARS
+           ==================== */
+        :root {
+            --leaf-green: #2d6a4f;
+            --leaf-green-hover: #1b4332;
+            --water-blue: #0077b6;
+            --water-blue-light: #e0f2fe;
+            --pure-white: #ffffff;
+            --off-white: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ====================
+           UI COMPONENTS
+           ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-header span {
+            color: var(--water-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--leaf-green);
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--leaf-green);
+            color: var(--pure-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--leaf-green-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--water-blue);
+            color: var(--pure-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #023e8a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--pure-white);
+            border: 2px solid var(--pure-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--pure-white);
+            color: var(--leaf-green);
+        }
+
+        /* Modal Donor / Relawan Floating Widget */
+        .sticky-donate-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ====================
+           NAVBAR
+           ==================== */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+        }
+
+        .logo i {
+            color: var(--water-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--leaf-green);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* ====================
+           PAGE VIEWS (SPA SIMULATION)
+           ==================== */
+        .page-view {
+            display: none;
+            margin-top: 80px; /* Navbar height offset */
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====================
+           HERO SECTION (HOME)
+           ==================== */
+        .hero {
+            position: relative;
+            height: calc(100vh - 80px);
+            min-height: 550px;
+            background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), 
+                        url('https://images.unsplash.com/photo-1511497584788-8767610419ea?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--pure-white);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* IMPACT STATS */
+        .impact-stats {
+            background-color: var(--pure-white);
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--leaf-green);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ====================
+           ABOUT PAGE
+           ==================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        /* ====================
+           PROGRAMS PAGE
+           ==================== */
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--pure-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .card-body h3 {
+            color: var(--leaf-green);
+            margin-bottom: 0.8rem;
+        }
+
+        /* ====================
+           CAMPAIGNS PAGE
+           ==================== */
+        .campaign-wrapper {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+
+        .donation-form-card {
+            background-color: var(--pure-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--leaf-green);
+        }
+
+        /* ====================
+           BLOG PAGE
+           ==================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card .meta {
+            font-size: 0.85rem;
+            color: var(--water-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ====================
+           CONTACT PAGE
+           ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--water-blue);
+            background-color: var(--water-blue-light);
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        /* ====================
+           FOOTER
+           ==================== */
+        footer {
+            background-color: #0f172a;
+            color: var(--pure-white);
+            padding: 4rem 0 2rem 0;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            color: var(--pure-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            color: var(--water-blue);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--water-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--leaf-green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* ====================
+           RESPONSIVE MOBILE
+           ==================== */
+        @media (max-width: 992px) {
+            .about-grid, .campaign-wrapper, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--pure-white);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .sticky-donate-btn {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="switchPage('home')">
+                <i class="fa-solid fa-seedling"></i> SANA FOUNDATION
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link active" onclick="switchPage('home')">Beranda</a></li>
+                <li><a class="nav-link" onclick="switchPage('about')">Tentang Kami</a></li>
+                <li><a class="nav-link" onclick="switchPage('programs')">Program & Aksi</a></li>
+                <li><a class="nav-link" onclick="switchPage('campaigns')">Kampanye</a></li>
+                <li><a class="nav-link" onclick="switchPage('blog')">Berita & Edukasi</a></li>
+                <li><a class="nav-link" onclick="switchPage('contact')">Kontak</a></li>
+                <li><button class="btn btn-primary" onclick="switchPage('campaigns')">Donasi</button></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FLOATING DONATE CTA BUTTON -->
+    <a class="btn btn-secondary sticky-donate-btn" onclick="switchPage('campaigns')">
+        <i class="fa-solid fa-heart"></i> Donasi Sekarang
+    </a>
+
+    <!-- ==================== PAGE: HOME ==================== -->
+    <div id="home" class="page-view active">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Lestarikan Alam, Selamatkan Masa Depan Bumi</h1>
+                <p>SANA FOUNDATION berkomitmen melindungi ekosistem hayati, mereboisasi hutan Nusantara,mengelola sampah dan memberdayakan masyarakat demi keseimbangan iklim global.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="switchPage('campaigns')"><i class="fa-solid fa-hand-holding-heart"></i> Donasi Sekarang</button>
+                    <button class="btn btn-outline" onclick="switchPage('campaigns')"><i class="fa-solid fa-users"></i> Bergabung Relawan</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="impact-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>1.2M+</h3>
+                        <p>Pohon Ditanam</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>450+</h3>
+                        <p>Ton Sampah Plastik Terkelola</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>85</h3>
+                        <p>Desa Binaan Edukasi Iklim</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>12.500</h3>
+                        <p>Relawan Terlibat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Summary Highlights -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Misi Utama</span>
+                    <h2>Pilar Gerakan SANA Foundation</h2>
+                </div>
+                <div class="program-cards">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" alt="Reforestasi" class="card-img">
+                        <div class="card-body">
+                            <h3>Reboisasi & Konservasi Hutan</h3>
+                            <p>Pemulihan lahan kritis dengan tanaman endemik untuk memulihkan keanekaragaman hayati.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=600&q=80" alt="Laut Clean Up" class="card-img">
+                        <div class="card-body">
+                            <h3>Pembersihan Pesisir & Laut</h3>
+                            <p>Aksi berkala pengurangan limbah plastik di ekosistem pesisir serta perlindungan terumbu karang.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80" alt="Edukasi Iklim" class="card-img">
+                        <div class="card-body">
+                            <h3>Edukasi & Advokasi Iklim</h3>
+                            <p>Meningkatkan kesadaran masyarakat lokal dan generasi muda akan bahaya krisis iklim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: ABOUT US ==================== -->
+    <div id="about" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Tentang Kami</span>
+                    <h2>Mengenal SANA Foundation</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3 style="color: var(--leaf-green); margin-bottom: 1rem;">Perjalanan Menjaga Bintang Biru Kita</h3>
+                        <p style="margin-bottom: 1rem;">Didirikan pada tahun 2018, SANA FOUNDATION lahir dari inisiatif para aktivis lingkungan, peneliti, dan komunitas lokal yang prihatin atas laju deforestasi dan pencemaran pesisir di Indonesia.</p>
+                        <p style="margin-bottom: 1rem;"><strong>Visi Kami:</strong> Terwujudnya bumi yang lestari, di mana manusia dan alam hidup selaras berkelanjutan.</p>
+                        <p style="margin-bottom: 1.5rem;"><strong>Nilai Transparansi:</strong> Sebagai lembaga nirlaba akuntabel, 100% laporan keuangan dan dampak program kami diaudit serta dipublikasikan secara terbuka setiap tahun demi menjaga kepercayaan publik.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Gunung dan Hutan">
+                    </div>
+                </div>
+
+                <!-- Tim Inti -->
+                <div style="margin-top: 5rem;">
+                    <div class="section-header">
+                        <span>Tim Penggerak</span>
+                        <h2>Sosok Di Balik Misi</h2>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Tim 1">
+                            <h4>Nadia Kirana</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Executive Director</p>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Tim 2">
+                            <h4>Budi Pratama</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Head of Conservation</p>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Tim 3">
+                            <h4>Siti Rahmawati</h4>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Community Outreach</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: PROGRAMS ==================== -->
+    <div id="programs" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Program Kerja</span>
+                    <h2>Aksi Nyata Pemulihan Lingkungan</h2>
+                </div>
+                <div class="program-cards">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" alt="Program 1" class="card-img">
+                        <div class="card-body">
+                            <h3>Adopsi Pohon Hutan Hujan</h3>
+                            <p>Mengajak publik membiayai bibit dan perawatan pohon endemik hingga berusia 5 tahun di kawasan hutan konservasi.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=600&q=80" alt="Program 2" class="card-img">
+                        <div class="card-body">
+                            <h3>Gerakan Laut Bebas Plastik</h3>
+                            <p>Pemasangan barrier perangkap sampah di muara sungai dan edukasi pemilahan sampah rumah tangga di pulau pesisir.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80" alt="Program 3" class="card-img">
+                        <div class="card-body">
+                            <h3>Sekolah Hijau Nusantara</h3>
+                            <p>Kurikulum edukasi lingkungan interaktif untuk murid sekolah dasar hingga menengah di wilayah pedesaan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: CAMPAIGNS ==================== -->
+    <div id="campaigns" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Aksi Nyata & Kampanye</span>
+                    <h2>Ikut Serta Membuat Perubahan</h2>
+                </div>
+                <div class="campaign-wrapper">
+                    <!-- Form Donasi -->
+                    <div class="donation-form-card">
+                        <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;"><i class="fa-solid fa-tree"></i> Form Donasi Penanaman Pohon</h3>
+                        <form id="donationForm">
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" class="form-control" placeholder="Masukkan nama Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Anda</label>
+                                <input type="email" class="form-control" placeholder="nama@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jumlah Paket Pohon (Rp 50.000 / Pohon)</label>
+                                <select class="form-control">
+                                    <option>1 Pohon (Rp 50.000)</option>
+                                    <option>5 Pohon (Rp 250.000)</option>
+                                    <option>10 Pohon (Rp 500.000)</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Proses Donasi Sekarang</button>
+                        </form>
+                    </div>
+
+                    <!-- Jadwal Relawan -->
+                    <div>
+                        <h3 style="color: var(--water-blue); margin-bottom: 1.5rem;"><i class="fa-solid fa-calendar-days"></i> Agenda Aksi Lapangan Sukarelawan</h3>
+                        <div class="card" style="margin-bottom: 1rem; padding: 1.2rem;">
+                            <span style="font-size: 0.8rem; color: var(--water-blue); font-weight: 700;">15 AGUSTUS 2026</span>
+                            <h4>Aksi Bersih Pantai & Mangrove Planting</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Lokasi: Pesisir Muara Gembong</p>
+                        </div>
+                        <div class="card" style="margin-bottom: 1rem; padding: 1.2rem;">
+                            <span style="font-size: 0.8rem; color: var(--water-blue); font-weight: 700;">02 SEPTEMBER 2026</span>
+                            <h4>Penanaman 1.000 Bibit Pohon Endemik</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Lokasi: Kawasan Hutan Binaan Sukabumi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: BLOG ==================== -->
+    <div id="blog" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Berita & Edukasi</span>
+                    <h2>Kabar Terbaru & Tips Artikel</h2>
+                </div>
+                <div class="blog-grid">
+                    <div class="card blog-card">
+                        <img src="https://images.unsplash.com/photo-1511497584788-8767610419ea?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Blog 1">
+                        <div class="card-body">
+                            <div class="meta">EDUKASI • 28 JULI 2026</div>
+                            <h3>5 Langkah Sederhana Memulai Gaya Hidup Zero-Waste</h3>
+                            <p>Panduan praktis mengikis ketergantungan sampah plastik harian dari rumah tangga.</p>
+                        </div>
+                    </div>
+                    <div class="card blog-card">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Blog 2">
+                        <div class="card-body">
+                            <div class="meta">LAPORAN AKSI • 15 JULI 2026</div>
+                            <h3>Capaian Penanaman Pohon Kuartal II SANA Foundation</h3>
+                            <p>Laporan komprehensif mengenai pertumbuhan bibit pohon di area reboisasi Jawa Barat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: CONTACT ==================== -->
+    <div id="contact" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span>Hubungi Kami</span>
+                    <h2>Mari Berkolaborasi Bersama</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Kantor Pusat SANA Foundation</h3>
+                        <p>Buka pintu kolaborasi untuk kemitraan korporasi (CSR), peneliti, komunitas lokal, maupun relawan perorangan.</p>
+                        
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>Alamat:</strong>
+                                <p>Jl. Rimba Hijau No. 45, Kebayoran Baru, Jakarta Selatan, 12110</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>Email Resmi:</strong>
+                                <p>kontak@sanafoundation.org</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Telepon / WA:</strong>
+                                <p>+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="donation-form-card">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label>Nama Anda</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Anda</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pesan / Pertanyaan</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🌱 SANA FOUNDATION</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Organisasi non-pemerintah terdepan yang berfokus pada restorasi ekosistem alami dan perlindungan keanekaragaman hayati Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a onclick="switchPage('home')">Beranda</a></li>
+                        <li><a onclick="switchPage('about')">Tentang Kami</a></li>
+                        <li><a onclick="switchPage('programs')">Program Kerja</a></li>
+                        <li><a onclick="switchPage('campaigns')">Donasi & Relawan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal & Edukasi</h4>
+                    <ul>
+                        <li><a href="#">Laporan Keuangan Transparan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a onclick="switchPage('blog')">Artikel Edukasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SANA FOUNDATION. Seluruh Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // SPA Page Switcher Logic
+        function switchPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update Nav link active states
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close mobile menu if open
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Form Submission Handlers
+        document.getElementById('donationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih atas kontribusi Anda! Tim SANA Foundation akan segera memproses konfirmasi donasi.');
+            this.reset();
+        });
+
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pesan Anda telah berhasil dikirim. Kami akan membalas melalui email secepatnya.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
